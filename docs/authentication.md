@@ -112,9 +112,10 @@ layer to the underlying authenticatable model (custom scopes are not currently s
 
 MCP clients re-register on every OAuth connection with the same `client_name` but a different
 (ephemeral, loopback) redirect URI, which by default leaves behind a new Passport client per login.
-This package reuses the existing client for a given name instead (`database-mcp.dedupe_oauth_clients`,
-default `true`) — set `DATABASE_MCP_DEDUPE_OAUTH_CLIENTS=false` to restore the plain
-always-create-a-new-client behaviour.
+This package reuses the existing client for a given name instead (`mcp-support.dedupe_oauth_clients`
+from [`datomatic/laravel-mcp-support`](https://github.com/datomatic/laravel-mcp-support), default
+`true`) — set `MCP_DEDUPE_OAUTH_CLIENTS=false` to restore the plain always-create-a-new-client
+behaviour. The setting is shared by every Datomatic MCP server installed in the application.
 
 #### Token lifetime
 
@@ -124,8 +125,8 @@ lifetime of *only* the access/refresh tokens issued through `Mcp::oauthRoutes()`
 `mcp:use` scope), set these instead:
 
 ```dotenv
-DATABASE_MCP_OAUTH_TOKEN_TTL=15          # access token lifetime, in minutes
-DATABASE_MCP_OAUTH_REFRESH_TOKEN_TTL=43200  # refresh token lifetime, in minutes (here: 30 days)
+MCP_OAUTH_TOKEN_TTL=15             # access token lifetime, in minutes
+MCP_OAUTH_REFRESH_TOKEN_TTL=43200  # refresh token lifetime, in minutes (here: 30 days)
 ```
 
 Both default to `null`, which leaves Passport's app-wide lifetime untouched.

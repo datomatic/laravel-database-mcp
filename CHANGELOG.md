@@ -2,6 +2,28 @@
 
 All notable changes to this package are documented in this file.
 
+## 1.3.0 - 2026-11-30
+
+### Changed
+
+- Gate and route registration, the audit log, OAuth client deduplication and MCP token lifetimes
+  moved to the new [`datomatic/laravel-mcp-support`](https://github.com/datomatic/laravel-mcp-support)
+  package, shared with [`datomatic/laravel-log-mcp`](https://github.com/datomatic/laravel-log-mcp).
+  The OAuth bindings are now registered once, even with several MCP servers installed.
+
+### Deprecated
+
+- `database-mcp.dedupe_oauth_clients`, `database-mcp.oauth_token_ttl` and
+  `database-mcp.oauth_refresh_token_ttl` (`DATABASE_MCP_DEDUPE_OAUTH_CLIENTS`,
+  `DATABASE_MCP_OAUTH_TOKEN_TTL`, `DATABASE_MCP_OAUTH_REFRESH_TOKEN_TTL`): use
+  `MCP_DEDUPE_OAUTH_CLIENTS`, `MCP_OAUTH_TOKEN_TTL` and `MCP_OAUTH_REFRESH_TOKEN_TTL`. The old
+  values are still forwarded and will be removed in 2.0.
+
+### Removed
+
+- The internal `Bridge\*`, `Http\Controllers\DedupedOAuthRegisterController` and
+  `Support\AuditLog` classes, now in `Datomatic\LaravelMcpSupport`.
+
 ## 1.1.0 - 2026-11-16
 
 ### Added

@@ -562,9 +562,7 @@ Define the channel in `config/logging.php`, e.g. a `daily` channel writing to
 | `path` | `database-mcp` | URL path of the server |
 | `middleware` | `['auth:sanctum']` | Middleware applied to the route |
 | `gate` | `access-database-mcp` | Ability checked as `can:` middleware (null disables) |
-| `dedupe_oauth_clients` | `true` | Reuse the Passport client by name instead of registering a new one per OAuth login |
-| `oauth_token_ttl` | `null` | Access token lifetime (minutes) for `mcp:use`-scoped tokens only; null = Passport's app-wide lifetime |
-| `oauth_refresh_token_ttl` | `null` | Refresh token lifetime (minutes) for `mcp:use`-scoped tokens only; null = Passport's app-wide lifetime |
+| `dedupe_oauth_clients`, `oauth_token_ttl`, `oauth_refresh_token_ttl` | `null` | **Deprecated**: moved to `config/mcp-support.php` (see [authentication](docs/authentication.md)) |
 | `name` | `"{APP_NAME} Database"` | Name advertised to MCP clients |
 | `instructions` | (workflow text) | Guidance the assistant reads on connect |
 | `max_limit` | `env('DATABASE_MCP_MAX_LIMIT', 100)` | Maximum rows per query |

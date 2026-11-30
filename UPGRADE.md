@@ -1,5 +1,24 @@
 # Upgrade Guide
 
+## Upgrading to 1.3
+
+No action required. If you set the OAuth options, rename the environment variables (the old
+names keep working until 2.0):
+
+| Before | After |
+|---|---|
+| `DATABASE_MCP_DEDUPE_OAUTH_CLIENTS` | `MCP_DEDUPE_OAUTH_CLIENTS` |
+| `DATABASE_MCP_OAUTH_TOKEN_TTL` | `MCP_OAUTH_TOKEN_TTL` |
+| `DATABASE_MCP_OAUTH_REFRESH_TOKEN_TTL` | `MCP_OAUTH_REFRESH_TOKEN_TTL` |
+
+If you published `config/database-mcp.php` and set these keys there, move them to
+`config/mcp-support.php` (`php artisan vendor:publish --tag=mcp-support-config`). If you
+referenced `Datomatic\LaravelDatabaseMcp\Bridge\*`,
+`Datomatic\LaravelDatabaseMcp\Http\Controllers\DedupedOAuthRegisterController` or
+`Datomatic\LaravelDatabaseMcp\Support\AuditLog` directly, the first two keep their names under
+`Datomatic\LaravelMcpSupport`; the audit log is now `Datomatic\LaravelMcpSupport\AuditLog` and
+takes the config key first: `AuditLog::record('database-mcp', $tool, $request, $callback)`.
+
 ## Upgrading from 0.2 to 1.0
 
 Estimated time: 10 minutes.

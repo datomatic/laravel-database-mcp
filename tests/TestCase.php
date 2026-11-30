@@ -6,6 +6,7 @@ namespace Datomatic\LaravelDatabaseMcp\Tests;
 
 use Datomatic\LaravelDatabaseMcp\DatabaseMcp;
 use Datomatic\LaravelDatabaseMcp\LaravelDatabaseMcpServiceProvider;
+use Datomatic\LaravelMcpSupport\LaravelMcpSupportServiceProvider;
 use Laravel\Mcp\Server\McpServiceProvider;
 use Laravel\Passport\PassportServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
@@ -35,6 +36,7 @@ abstract class TestCase extends Orchestra
         return [
             McpServiceProvider::class,
             PassportServiceProvider::class,
+            LaravelMcpSupportServiceProvider::class,
             LaravelDatabaseMcpServiceProvider::class,
         ];
     }

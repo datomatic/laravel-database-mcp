@@ -54,33 +54,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | OAuth Client Deduplication
+    | OAuth (deprecated)
     |--------------------------------------------------------------------------
     |
-    | MCP clients doing OAuth (via Mcp::oauthRoutes()) register a new Passport
-    | client on every connection, since the loopback redirect URI they use
-    | changes each run even though the client name stays the same. When
-    | enabled, this package reuses the existing Passport client for a given
-    | name instead of creating a new one, updating its redirect URI in place.
-    | Requires Laravel Passport; ignored otherwise.
+    | OAuth client deduplication and MCP token lifetimes are now shared by
+    | every Datomatic MCP server and configured in config/mcp-support.php
+    | (MCP_DEDUPE_OAUTH_CLIENTS, MCP_OAUTH_TOKEN_TTL,
+    | MCP_OAUTH_REFRESH_TOKEN_TTL). Values set here are still forwarded
+    | there and will be removed in 2.0.
     |
     */
 
-    'dedupe_oauth_clients' => env('DATABASE_MCP_DEDUPE_OAUTH_CLIENTS', true),
-
-    /*
-    |--------------------------------------------------------------------------
-    | OAuth Token Lifetimes
-    |--------------------------------------------------------------------------
-    |
-    | Passport's Passport::tokensExpireIn()/refreshTokensExpireIn() are
-    | app-wide and affect every Passport client, not just MCP clients. Set
-    | these (in minutes) to override the access/refresh token lifetime only
-    | for tokens issued with the "mcp:use" scope, i.e. tokens obtained
-    | through Mcp::oauthRoutes(). Leave null to keep Passport's app-wide
-    | lifetime. Requires Laravel Passport; ignored otherwise.
-    |
-    */
+    'dedupe_oauth_clients' => env('DATABASE_MCP_DEDUPE_OAUTH_CLIENTS'),
 
     'oauth_token_ttl' => env('DATABASE_MCP_OAUTH_TOKEN_TTL'),
 

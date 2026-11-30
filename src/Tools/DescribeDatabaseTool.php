@@ -7,9 +7,9 @@ namespace Datomatic\LaravelDatabaseMcp\Tools;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
-use Datomatic\LaravelDatabaseMcp\Support\AuditLog;
 use Datomatic\LaravelDatabaseMcp\Support\ColumnMask;
 use Datomatic\LaravelDatabaseMcp\Tools\Concerns\InteractsWithDatabaseSchema;
+use Datomatic\LaravelMcpSupport\AuditLog;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
 use Laravel\Mcp\Request;
@@ -33,7 +33,7 @@ class DescribeDatabaseTool extends Tool
 
     public function handle(Request $request): Response
     {
-        return AuditLog::record($this->name, $request, fn (): Response => $this->describe($request));
+        return AuditLog::record('database-mcp', $this->name, $request, fn (): Response => $this->describe($request));
     }
 
     private function describe(Request $request): Response

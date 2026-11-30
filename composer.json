@@ -5,6 +5,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.3",
+        "datomatic/laravel-mcp-support": "^1.0",
         "illuminate/contracts": "^12.41.1|^13.0",
         "illuminate/database": "^12.41.1|^13.0",
         "illuminate/support": "^12.41.1|^13.0",

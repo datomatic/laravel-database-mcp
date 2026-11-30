@@ -4,20 +4,10 @@ declare(strict_types=1);
 
 namespace Datomatic\LaravelDatabaseMcp;
 
-use Datomatic\LaravelDatabaseMcp\Bridge\McpAccessTokenRepository;
-use Datomatic\LaravelDatabaseMcp\Bridge\McpRefreshTokenRepository;
-use Datomatic\LaravelDatabaseMcp\Http\Controllers\DedupedOAuthRegisterController;
 use Datomatic\LaravelDatabaseMcp\Servers\DatabaseServer;
-use Illuminate\Support\Facades\Gate;
+use Datomatic\LaravelMcpSupport\McpEndpoint;
 use Illuminate\Support\ServiceProvider;
-use Laravel\Mcp\Facades\Mcp;
-use Laravel\Mcp\Server\Http\Controllers\OAuthRegisterController;
-use Laravel\Passport\Bridge\AccessTokenRepository;
-use Laravel\Passport\Bridge\RefreshTokenRepository;
-use Laravel\Passport\ClientRepository;
 use Override;
-
-use function is_string;
 
 class LaravelDatabaseMcpServiceProvider extends ServiceProvider
 {
@@ -25,6 +15,8 @@ class LaravelDatabaseMcpServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__.'/../config/database-mcp.php', 'database-mcp');
+
+        $this->forwardDeprecatedOAuthConfig();
     }
 
     public function boot(): void
@@ -35,65 +27,41 @@ class LaravelDatabaseMcpServiceProvider extends ServiceProvider
             ], 'database-mcp-config');
         }
 
-        $this->registerFallbackGate();
-        $this->registerRoute();
-        $this->registerOAuthClientDeduplication();
-        $this->registerOAuthTokenLifetimes();
-    }
+        McpEndpoint::defineFallbackGate(config('database-mcp.gate'));
 
-    private function registerFallbackGate(): void
-    {
-        $gate = config('database-mcp.gate');
-
-        if (! is_string($gate) || $gate === '' || Gate::has($gate)) {
-            return;
-        }
-
-        Gate::define($gate, static fn (mixed $user = null): bool => app()->environment('local'));
-    }
-
-    private function registerRoute(): void
-    {
         if (config('database-mcp.register_route') !== true) {
             return;
         }
 
-        $middleware = (array) config('database-mcp.middleware', []);
-        $gate = config('database-mcp.gate');
-
-        if (is_string($gate) && $gate !== '') {
-            $middleware[] = 'can:'.$gate;
-        }
-
-        Mcp::web((string) config('database-mcp.path', 'database-mcp'), DatabaseServer::class)
-            ->middleware($middleware);
+        McpEndpoint::register(
+            (string) config('database-mcp.path', 'database-mcp'),
+            DatabaseServer::class,
+            (array) config('database-mcp.middleware', []),
+            config('database-mcp.gate'),
+        );
     }
 
-    private function registerOAuthClientDeduplication(): void
+    /**
+     * The OAuth options moved to datomatic/laravel-mcp-support. Values still
+     * set on the deprecated "database-mcp" keys are forwarded there, unless
+     * the new "mcp-support" keys are set too.
+     */
+    private function forwardDeprecatedOAuthConfig(): void
     {
-        if (config('database-mcp.dedupe_oauth_clients') !== true) {
-            return;
+        if (config('database-mcp.dedupe_oauth_clients') === false) {
+            config()->set('mcp-support.dedupe_oauth_clients', false);
         }
 
-        if (! class_exists(ClientRepository::class)) {
-            return;
-        }
+        foreach (['oauth_token_ttl', 'oauth_refresh_token_ttl'] as $key) {
+            if (config("database-mcp.{$key}") === null) {
+                continue;
+            }
 
-        $this->app->bind(OAuthRegisterController::class, DedupedOAuthRegisterController::class);
-    }
+            if (config("mcp-support.{$key}") !== null) {
+                continue;
+            }
 
-    private function registerOAuthTokenLifetimes(): void
-    {
-        if (! class_exists(AccessTokenRepository::class)) {
-            return;
-        }
-
-        if (config('database-mcp.oauth_token_ttl') !== null) {
-            $this->app->bind(AccessTokenRepository::class, McpAccessTokenRepository::class);
-        }
-
-        if (config('database-mcp.oauth_refresh_token_ttl') !== null) {
-            $this->app->bind(RefreshTokenRepository::class, McpRefreshTokenRepository::class);
+            config()->set("mcp-support.{$key}", config("database-mcp.{$key}"));
         }
     }
 }

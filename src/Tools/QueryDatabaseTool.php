@@ -8,9 +8,9 @@ use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
 use Datomatic\LaravelDatabaseMcp\DatabaseMcp;
-use Datomatic\LaravelDatabaseMcp\Support\AuditLog;
 use Datomatic\LaravelDatabaseMcp\Support\ColumnMask;
 use Datomatic\LaravelDatabaseMcp\Tools\Concerns\InteractsWithDatabaseSchema;
+use Datomatic\LaravelMcpSupport\AuditLog;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Query\JoinClause;
@@ -78,7 +78,7 @@ class QueryDatabaseTool extends Tool
 
     public function handle(Request $request): Response
     {
-        return AuditLog::record($this->name, $request, fn (): Response => $this->query($request));
+        return AuditLog::record('database-mcp', $this->name, $request, fn (): Response => $this->query($request));
     }
 
     private function query(Request $request): Response
