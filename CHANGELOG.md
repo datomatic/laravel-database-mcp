@@ -2,6 +2,14 @@
 
 All notable changes to this package are documented in this file.
 
+## 1.4.0 - 2026-12-16
+
+### Added
+
+- Masking of single keys inside JSON columns: give a `keys` map in `masked_columns`. The other
+  keys stay in clear. Older versions read this entry as `redact`, so a downgrade hides the whole
+  column instead of exposing it.
+
 ## 1.3.0 - 2026-11-30
 
 ### Changed

@@ -24,7 +24,7 @@ use function array_values;
 use function in_array;
 use function json_encode;
 
-#[Description("Inspect the database structure. Without arguments returns the list of allowed tables and their relationships (foreign keys). With a table argument returns that table's columns, types and relationships; masked columns are flagged with their masking strategy and whether they can be searched by exact value. Use this before query_database to discover table and column names.")]
+#[Description("Inspect the database structure. Without arguments returns the list of allowed tables and their relationships (foreign keys). With a table argument returns that table's columns, types and relationships; masked columns are flagged with their masking strategy and whether they can be searched by exact value; JSON columns masked key by key also list the masked keys. Use this before query_database to discover table and column names.")]
 class DescribeDatabaseTool extends Tool
 {
     use InteractsWithDatabaseSchema;
@@ -113,6 +113,10 @@ class DescribeDatabaseTool extends Tool
         if ($mask instanceof ColumnMask) {
             $description['masked'] = $mask->strategy;
             $description['searchable'] = $mask->searchable;
+
+            if ($mask->strategy === ColumnMask::JSON) {
+                $description['masked_keys'] = array_map(static fn (ColumnMask $key): string => $key->strategy, $mask->keys);
+            }
         }
 
         return $description;

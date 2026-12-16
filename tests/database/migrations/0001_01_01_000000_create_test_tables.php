@@ -28,6 +28,7 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table): void {
             $table->id();
             $table->string('code');
+            $table->json('license_data')->nullable();
             $table->decimal('total', 10, 2)->default(0);
             $table->foreignId('user_id')->nullable()->constrained('users');
             $table->foreignId('created_by')->nullable()->constrained('users');

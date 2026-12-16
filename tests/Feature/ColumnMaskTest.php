@@ -78,3 +78,43 @@ it('falls back to redact for an unknown strategy', function (): void {
 it('is not searchable unless enabled', function (): void {
     expect(ColumnMask::fromConfig('email')->searchable)->toBeFalse();
 });
+
+it('masks only the configured keys of a JSON document', function (): void {
+    $mask = ColumnMask::fromConfig(['keys' => [
+        'name' => 'redact',
+        'email' => 'email',
+        'mobile' => ['strategy' => 'partial', 'visible' => 2],
+    ]]);
+
+    expect($mask->apply('{"name":"Mario","email":"mario@acme.it","mobile":"3479876543","seats":3,"price":10.0,"tags":[],"meta":{}}'))
+        ->toBe('{"name":"***","email":"m***@acme.it","mobile":"********43","seats":3,"price":10.0,"tags":[],"meta":{}}');
+});
+
+it('matches a bare key at any depth and a dotted pattern on the full path', function (): void {
+    $mask = ColumnMask::fromConfig(['keys' => ['email' => 'redact', 'items.*.name' => 'redact']]);
+
+    expect($mask->apply('{"name":"Acme","billing":{"email":"a@b.it"},"items":[{"name":"Mario"}]}'))
+        ->toBe('{"name":"Acme","billing":{"email":"***"},"items":[{"name":"***"}]}');
+});
+
+it('redacts a matched object as a whole and keeps a matched null', function (): void {
+    $mask = ColumnMask::fromConfig(['keys' => ['holder' => 'redact', 'email' => 'email']]);
+
+    expect($mask->apply('{"holder":{"name":"Mario"},"email":null}'))->toBe('{"holder":"***","email":null}');
+});
+
+it('redacts the whole value when it is not a JSON object or array', function (string $value): void {
+    expect(ColumnMask::fromConfig(['keys' => ['email' => 'email']])->apply($value))->toBe('***');
+})->with(['not json', '"mario@acme.it"', '42', '{"email":"mario@acme.it"', '"{\\"email\\":\\"mario@acme.it\\"}"']);
+
+it('redacts the whole value when the key list is empty or malformed', function (mixed $keys): void {
+    expect(ColumnMask::fromConfig(['keys' => $keys])->apply('{"email":"mario@acme.it"}'))->toBe('***');
+})->with([[[]], ['email'], [['email']]]);
+
+it('redacts a key with a malformed mask', function (): void {
+    expect(ColumnMask::fromConfig(['keys' => ['email' => true]])->apply('{"email":"mario@acme.it"}'))->toBe('{"email":"***"}');
+});
+
+it('never makes a JSON column masked by key searchable', function (): void {
+    expect(ColumnMask::fromConfig(['keys' => ['email' => 'email'], 'searchable' => true])->searchable)->toBeFalse();
+});

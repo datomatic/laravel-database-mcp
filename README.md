@@ -387,6 +387,37 @@ array with `strategy`, `searchable` and `visible`.
 
 `null` values stay `null`. An unknown strategy falls back to `redact`, so a typo never exposes data.
 
+#### JSON columns
+
+To mask only some values of a JSON column, give a `keys` map of key pattern => mask:
+
+```php
+'masked_columns' => [
+    'orders.license_data' => [
+        'keys' => [
+            'firstname' => 'redact',
+            'lastname'  => 'redact',
+            'email'     => 'email',
+            'mobile'    => ['strategy' => 'partial', 'visible' => 2],
+        ],
+    ],
+],
+```
+
+```json
+{ "license_data": "{\"firstname\":\"***\",\"lastname\":\"***\",\"email\":\"m***@acme.it\",\"mobile\":\"********67\",\"workstations\":3}" }
+```
+
+- A pattern without dots (`email`) matches the key name at any depth. A pattern with dots
+  (`billing.email`, `items.*.name`) matches the full path. `*` is a wildcard; keys are
+  case-sensitive; the first matching pattern wins.
+- A matched key holding an object or an array is redacted as a whole.
+- A value that is not a JSON object or array (invalid, scalar, double-encoded) is redacted as a whole.
+- **Keys you do not list stay in clear.** Check which keys your data really holds, including old
+  records. For documents with unpredictable keys, mask the whole column.
+- The column behaves like any masked column and is never searchable.
+- `describe_database` reports `"masked": "json"` with the `masked_keys`.
+
 #### What the assistant can do with a masked column
 
 Any operation that could rebuild the value is rejected:

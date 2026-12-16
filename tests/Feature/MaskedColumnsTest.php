@@ -165,3 +165,38 @@ it('pseudonymises a hashed column consistently across rows', function (): void {
         ->assertOk()
         ->assertSee('{"code":"MARIO-1","user_id":"'.$token.'"},{"code":"MARIO-2","user_id":"'.$token.'"}');
 });
+
+describe('JSON column masked by key', function (): void {
+    beforeEach(function (): void {
+        config()->set('database-mcp.masked_columns', [
+            'orders.license_data' => ['keys' => ['firstname' => 'redact', 'email' => 'email']],
+        ]);
+
+        DB::table('orders')->where('code', 'MARIO-1')->update([
+            'license_data' => json_encode(['firstname' => 'Giuseppina', 'email' => 'licence@acme.it', 'seats' => 3]),
+        ]);
+    });
+
+    it('masks the keys in the base table and in a joined table', function (array $arguments): void {
+        DatabaseServer::tool(QueryDatabaseTool::class, $arguments)
+            ->assertOk()
+            ->assertSee(['l***@acme.it', 'seats'])
+            ->assertDontSee(['Giuseppina', 'licence@acme.it']);
+    })->with([
+        'base table' => [['table' => 'orders', 'columns' => ['license_data']]],
+        'joined table' => [['table' => 'users', 'columns' => ['id'], 'joins' => [['table' => 'orders', 'on' => 'user_id', 'columns' => ['license_data']]]]],
+    ]);
+
+    it('rejects a filter that could probe the masked keys', function (string $operator): void {
+        DatabaseServer::tool(QueryDatabaseTool::class, [
+            'table' => 'orders',
+            'filters' => [['column' => 'license_data', 'operator' => $operator, 'value' => 'Giusep']],
+        ])->assertHasErrors(["Column 'license_data' is masked: filters may only use is_null, is_not_null."]);
+    })->with(['=', 'like', 'starts_with']);
+
+    it('lists the masked keys in describe_database', function (): void {
+        DatabaseServer::tool(DescribeDatabaseTool::class, ['table' => 'orders'])
+            ->assertOk()
+            ->assertSee('"masked":"json","searchable":false,"masked_keys":{"firstname":"redact","email":"email"}');
+    });
+});

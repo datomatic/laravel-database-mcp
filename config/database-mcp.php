@@ -232,6 +232,12 @@ return [
     |               up by a value the user already knows (default false)
     |   visible     characters kept by "partial" (default 4)
     |
+    | For a JSON column, "keys" masks single keys and leaves the others in
+    | clear: ['keys' => ['email' => 'email', 'items.*.name' => 'redact']].
+    | A pattern without dots matches the key name at any depth, a pattern with
+    | dots matches the full path. A value that is not a JSON object or array
+    | is redacted as a whole. These columns are never searchable.
+    |
     | Masked columns can never be sorted, grouped, pattern-matched or
     | aggregated except with COUNT, so their values cannot be reconstructed.
     |
@@ -241,6 +247,7 @@ return [
         // 'users.email' => ['strategy' => 'email', 'searchable' => true],
         // 'phone' => 'partial',
         // 'customers.tax_code' => 'hash',
+        // 'orders.license_data' => ['keys' => ['email' => 'email', 'name' => 'redact']],
     ],
 
     /*
