@@ -17,6 +17,11 @@ A read-only [MCP](https://modelcontextprotocol.io) server that lets an AI assist
 (Claude Code, Cursor, …) explore and query your Laravel application's database through safe,
 structured parameters — **never raw SQL**.
 
+| Tool | Purpose |
+|------|---------|
+| `describe_database` | Discover tables, columns, types and relationships |
+| `query_database` | Read rows with joins, filters, sorting, aggregations and pagination |
+
 ---
 
 **Part of the Datomatic MCP family.** Install the servers you need: they work well together.
@@ -34,11 +39,6 @@ the application, and run the Artisan command that fixes it. They share
 audit log and OAuth.
 
 ---
-
-| Tool | Purpose |
-|------|---------|
-| `describe_database` | Discover tables, columns, types and relationships |
-| `query_database` | Read rows with joins, filters, sorting, aggregations and pagination |
 
 ## Contents
 
