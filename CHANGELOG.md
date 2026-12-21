@@ -2,7 +2,7 @@
 
 All notable changes to this package are documented in this file.
 
-## Unreleased
+## 1.5.0 - 2026-12-21
 
 ### Added
 
