@@ -17,6 +17,8 @@ A read-only [MCP](https://modelcontextprotocol.io) server that lets an AI assist
 (Claude Code, Cursor, …) explore and query your Laravel application's database through safe,
 structured parameters — **never raw SQL**.
 
+---
+
 **Part of the Datomatic MCP family.** Install the servers you need: they work well together.
 
 | Package | What the assistant can do |
@@ -30,6 +32,8 @@ With all of them the assistant can read the failing log entry, the rows behind i
 the application, and run the Artisan command that fixes it. They share
 [`datomatic/laravel-mcp-support`](https://github.com/datomatic/laravel-mcp-support) for the gate, the
 audit log and OAuth.
+
+---
 
 | Tool | Purpose |
 |------|---------|
