@@ -7,10 +7,13 @@ namespace Datomatic\LaravelDatabaseMcp\Tools\Concerns;
 use Closure;
 use Datomatic\LaravelDatabaseMcp\Support\ColumnMask;
 use Datomatic\LaravelDatabaseMcp\Support\QueryTimeout;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Schema\Builder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
+use Laravel\Mcp\Request;
 
 use function array_filter;
 use function array_map;
@@ -33,6 +36,13 @@ trait InteractsWithDatabaseSchema
      * @var array<string, list<string>>
      */
     private array $allowedColumnsCache = [];
+
+    private ?Authenticatable $gateUser = null;
+
+    /**
+     * @var array<string, bool>
+     */
+    private array $tableGateCache = [];
 
     /**
      * @var array<string, list<string>>
@@ -106,7 +116,37 @@ trait InteractsWithDatabaseSchema
      */
     private function isTableAllowed(string $table): bool
     {
-        return in_array($table, $this->allowedTables(), true);
+        return in_array($table, $this->exposedTables(), true) && $this->userMayAccessTable($table);
+    }
+
+    /**
+     * Remember the user of the request, so that the per-user table gate can
+     * be checked. Call it first in handle(): the answers are cached per call.
+     */
+    private function rememberGateUser(Request $request): void
+    {
+        $this->gateUser = $request->user();
+        $this->tableGateCache = [];
+    }
+
+    /**
+     * Whether the "table_gate" ability lets the user of the request see the
+     * table. The gate can only narrow the lists: a table that is denied or
+     * not allowed by the lists is never exposed, whatever the gate says.
+     */
+    private function userMayAccessTable(string $table): bool
+    {
+        $gate = config('database-mcp.table_gate');
+
+        if (! is_string($gate) || $gate === '') {
+            return true;
+        }
+
+        if (! $this->gateUser instanceof Authenticatable) {
+            return false;
+        }
+
+        return $this->tableGateCache[$table] ??= Gate::forUser($this->gateUser)->allows($gate, $table);
     }
 
     private function isTableExposed(string $table): bool
@@ -121,9 +161,24 @@ trait InteractsWithDatabaseSchema
     }
 
     /**
+     * The tables the user of the request may see.
+     *
      * @return list<string>
      */
     private function allowedTables(): array
+    {
+        return array_values(array_filter(
+            $this->exposedTables(),
+            fn (string $table): bool => $this->userMayAccessTable($table),
+        ));
+    }
+
+    /**
+     * The tables the lists expose, the same for every user.
+     *
+     * @return list<string>
+     */
+    private function exposedTables(): array
     {
         if ($this->allowedTablesCache !== null) {
             return $this->allowedTablesCache;

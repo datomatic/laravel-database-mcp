@@ -9,13 +9,27 @@
 # Laravel Database MCP
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/datomatic/laravel-database-mcp.svg?style=for-the-badge)](https://packagist.org/packages/datomatic/laravel-database-mcp)
-[![Pest Tests number](https://img.shields.io/static/v1?label=%23tests&message=173&color=F13627&style=for-the-badge&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAZCAMAAAAVHr4VAAACylBMVEUAAABGv+ZGwOZHv+ZQwOhHwOdfrt2WistGvuZoqNpsptp5ndSCmNLkV69yoteehchVtuJ4ndVGv+dpqNmAmdCjgMRjq9xupdhNuuSlgMVvo9dLvORpp9l9m9Ncsd+Dl9GNkM5Gv+ZGwOe5c75kq9x5ndWIlM+ehci0d8FHv+dGv+dGveRFv+eSjcq2csDFa7rJabpVtuE8tPFXtOFWtOBbsd6Lkc7uUayCl9HVYLRjq9uGldCNkM6UjMybh8migsaqfcOxeMG4dL6/b7zGarrOZrf3SqlirNz0TKnbXLJNu+RtpdlzodaYicqfhMamgMSte8K0dr+8cb3DbbtGv+VlqtulgsXKaLhUt+FVtOBlq9xHwOeAmdH9R6d6nNSsfMJgrt5csN5Gv+ZGwOfYX7OIk87/RaVGvubhWrFas+BvpNiTjMyof8NSuOJKvOVkq9tUt+JxoddLuuSQjsxZs+G9cr1Hv+ZTteBXteFFv+Ztp9hHvuTpUq1IveSWh8lQt+NcsODyT6t0oddIvOOhgMhvotVGueX1R6N6m9Oqd7tGv+ZGv+dMzvlIveVN0v1Ixe2IlNCPj81KyfJPuuRYs+Bird1N0fxHwupUt+NRuOJqsOJcsd9qp9p0odd3n9V9m9OAmdKLks+vhM2TjcyYicq8cb3DbLvSYrbXX7TeWrJSzvtpxPdIxu9NxO9YwO1GwOhjt+hts+hzrON6p9+Ao91lrNyKndpxo9iSmNiZk9WhjtOFltCdiMqhh8qig8angMWrfMOuesK0dsC4dL/IabrLZ7jQZLf/TLLoVK7wUK1ZyvhgxPVlvO53te1eu+pOv+lQvOdVuuZ9rOVYteFds+GLod9zqd6Wnd6Eot1ypdqdldjQg9h8ntd8ndW9hNKpidCnic+2f8r2acm9ese0fMbFdcXMcMKyeMHUa8DAb7zVZLjvW7j1VbTaXbPpOP0KAAAAinRSTlMA/faCBf7+/vn+/v7+/v39+Pf0MzIy/v79/fr29vTz8u/Mvp+VlZWVlIh2RzUyMjIsIQj9/fr6+vn5+Pj4+Pj4+Pj4+Pj4+Pb08vDv7+/v7+/v7+/u7urq5dva1dTTyMjHubeyr62qmpeWlZWVk5GPhoWCgXZ0cGtnZGJeXVVVQDo6OS4uHh0ZFw81+7MoAAACAklEQVQoz2IAgbTjbidP8L5dfnTZ0sMH9+9bsnihfFxhKwMLWDL2uPmJlStAcocO7udfMnECz51LZ6MawHLtHid5V644dgQod0CSn33ihAXcfDJWqyMNQZKNb8ByLw8/P7BvD0hu3vY5U00FVmmCJGtee1q6ujg7OTrY29naWMsKSnFOnTJDukcRJJnx6NWLZ08fP1z0YNfOHdu2bN40i23KzN6u9UwgyZTl4QAFBwUG+Pv5KijIy/p4h8oZT+7tYuwPAUka6Ovr6YmKiurqioiICAsLG5ZfYGXsZupRYsAGans4WLs4etJBGpU1NHLU1bPV1FRVs1RUMnPzFNcwdjEyTtICSpbefrLoPsgpNzZv2rjh3Lq1k/oZu7o4+jm0gZLK9yT3AkOM5+5crq2zL0/u7e7uYuwCWQkKvvhFoFDh4ebjEgOMzUSilxEIutYL9XeDNHaG7QWHGDBUZs+Y3A0GjELTe0A2MrTsWbxw9/x5UjLucgLSQkxgwDqtv4wBFCt1t8yAcuKzVp8+taoPBKZN65mepAOWYyi+bjF/rvishJKCImYoqGyG+Tj1qiDQmRsqsAZHzBa+OWJXZtQDjcEAHYI3OafOvujVhk2y6RonMILWRmM1tWojKPImJWPTyJB/RgAYeZM0GYywSCauk+jq6l5TjVUy4jwweqaz6mAzFgCjl8baxN3bSgAAAABJRU5ErkJggg==)](https://github.com/datomatic/laravel-database-mcp/tree/main/tests)
+[![Pest Tests number](https://img.shields.io/static/v1?label=%23tests&message=184&color=F13627&style=for-the-badge&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAZCAMAAAAVHr4VAAACylBMVEUAAABGv+ZGwOZHv+ZQwOhHwOdfrt2WistGvuZoqNpsptp5ndSCmNLkV69yoteehchVtuJ4ndVGv+dpqNmAmdCjgMRjq9xupdhNuuSlgMVvo9dLvORpp9l9m9Ncsd+Dl9GNkM5Gv+ZGwOe5c75kq9x5ndWIlM+ehci0d8FHv+dGv+dGveRFv+eSjcq2csDFa7rJabpVtuE8tPFXtOFWtOBbsd6Lkc7uUayCl9HVYLRjq9uGldCNkM6UjMybh8migsaqfcOxeMG4dL6/b7zGarrOZrf3SqlirNz0TKnbXLJNu+RtpdlzodaYicqfhMamgMSte8K0dr+8cb3DbbtGv+VlqtulgsXKaLhUt+FVtOBlq9xHwOeAmdH9R6d6nNSsfMJgrt5csN5Gv+ZGwOfYX7OIk87/RaVGvubhWrFas+BvpNiTjMyof8NSuOJKvOVkq9tUt+JxoddLuuSQjsxZs+G9cr1Hv+ZTteBXteFFv+Ztp9hHvuTpUq1IveSWh8lQt+NcsODyT6t0oddIvOOhgMhvotVGueX1R6N6m9Oqd7tGv+ZGv+dMzvlIveVN0v1Ixe2IlNCPj81KyfJPuuRYs+Bird1N0fxHwupUt+NRuOJqsOJcsd9qp9p0odd3n9V9m9OAmdKLks+vhM2TjcyYicq8cb3DbLvSYrbXX7TeWrJSzvtpxPdIxu9NxO9YwO1GwOhjt+hts+hzrON6p9+Ao91lrNyKndpxo9iSmNiZk9WhjtOFltCdiMqhh8qig8angMWrfMOuesK0dsC4dL/IabrLZ7jQZLf/TLLoVK7wUK1ZyvhgxPVlvO53te1eu+pOv+lQvOdVuuZ9rOVYteFds+GLod9zqd6Wnd6Eot1ypdqdldjQg9h8ntd8ndW9hNKpidCnic+2f8r2acm9ese0fMbFdcXMcMKyeMHUa8DAb7zVZLjvW7j1VbTaXbPpOP0KAAAAinRSTlMA/faCBf7+/vn+/v7+/v39+Pf0MzIy/v79/fr29vTz8u/Mvp+VlZWVlIh2RzUyMjIsIQj9/fr6+vn5+Pj4+Pj4+Pj4+Pj4+Pb08vDv7+/v7+/v7+/u7urq5dva1dTTyMjHubeyr62qmpeWlZWVk5GPhoWCgXZ0cGtnZGJeXVVVQDo6OS4uHh0ZFw81+7MoAAACAklEQVQoz2IAgbTjbidP8L5dfnTZ0sMH9+9bsnihfFxhKwMLWDL2uPmJlStAcocO7udfMnECz51LZ6MawHLtHid5V644dgQod0CSn33ihAXcfDJWqyMNQZKNb8ByLw8/P7BvD0hu3vY5U00FVmmCJGtee1q6ujg7OTrY29naWMsKSnFOnTJDukcRJJnx6NWLZ08fP1z0YNfOHdu2bN40i23KzN6u9UwgyZTl4QAFBwUG+Pv5KijIy/p4h8oZT+7tYuwPAUka6Ovr6YmKiurqioiICAsLG5ZfYGXsZupRYsAGans4WLs4etJBGpU1NHLU1bPV1FRVs1RUMnPzFNcwdjEyTtICSpbefrLoPsgpNzZv2rjh3Lq1k/oZu7o4+jm0gZLK9yT3AkOM5+5crq2zL0/u7e7uYuwCWQkKvvhFoFDh4ebjEgOMzUSilxEIutYL9XeDNHaG7QWHGDBUZs+Y3A0GjELTe0A2MrTsWbxw9/x5UjLucgLSQkxgwDqtv4wBFCt1t8yAcuKzVp8+taoPBKZN65mepAOWYyi+bjF/rvishJKCImYoqGyG+Tj1qiDQmRsqsAZHzBa+OWJXZtQDjcEAHYI3OafOvujVhk2y6RonMILWRmM1tWojKPImJWPTyJB/RgAYeZM0GYywSCauk+jq6l5TjVUy4jwweqaz6mAzFgCjl8baxN3bSgAAAABJRU5ErkJggg==)](https://github.com/datomatic/laravel-database-mcp/tree/main/tests)
 [![GitHub CI Action Status](https://img.shields.io/github/actions/workflow/status/datomatic/laravel-database-mcp/ci.yml?branch=main&label=tests&color=5FE8B3&style=for-the-badge)](https://github.com/datomatic/laravel-database-mcp/actions/workflows/ci.yml)
 [![Total Downloads](https://img.shields.io/packagist/dt/datomatic/laravel-database-mcp.svg?style=for-the-badge)](https://packagist.org/packages/datomatic/laravel-database-mcp)
 
 A read-only [MCP](https://modelcontextprotocol.io) server that lets an AI assistant
 (Claude Code, Cursor, …) explore and query your Laravel application's database through safe,
 structured parameters — **never raw SQL**.
+
+**Part of the Datomatic MCP family.** Install the servers you need: they work well together.
+
+| Package | What the assistant can do |
+|---------|---------------------------|
+| [`laravel-database-mcp`](https://github.com/datomatic/laravel-database-mcp) (this package) | Read your database through safe, structured queries, with table and column rules |
+| [`laravel-log-mcp`](https://github.com/datomatic/laravel-log-mcp) | Read and search the application logs, with secrets redacted |
+| [`laravel-health-mcp`](https://github.com/datomatic/laravel-health-mcp) | Read the real-time health checks of the application |
+| [`laravel-artisan-mcp`](https://github.com/datomatic/laravel-artisan-mcp) | Run Artisan commands, with allow/deny lists |
+
+With all of them the assistant can read the failing log entry, the rows behind it and the health of
+the application, and run the Artisan command that fixes it. They share
+[`datomatic/laravel-mcp-support`](https://github.com/datomatic/laravel-mcp-support) for the gate, the
+audit log and OAuth.
 
 | Tool | Purpose |
 |------|---------|
@@ -34,6 +48,7 @@ structured parameters — **never raw SQL**.
   - [Authentication and authorization](#authentication-and-authorization)
   - [Route registration](#route-registration)
   - [Restricting tables and columns](#restricting-tables-and-columns)
+  - [Different tables for different users](#different-tables-for-different-users)
   - [Masking columns](#masking-columns)
   - [Multi-tenant applications](#multi-tenant-applications)
   - [Describing your schema](#describing-your-schema)
@@ -187,6 +202,7 @@ Defence is layered. From outermost to innermost:
 4. **Table allow/deny lists.** Auth tokens, sessions, jobs, cache, migrations, notifications,
    Telescope and Pulse are never exposed (configurable via `denied_tables`). Optionally restrict
    exposure to an explicit allowlist (`allowed_tables`).
+   Optionally let a gate decide, per user, which of the remaining tables they see (`table_gate`).
 5. **Column deny list.** `password`, `two_factor_recovery_codes`, `*_token` and `*_secret` are
    stripped from every result and description, even on a wildcard select (configurable via
    `denied_columns`, globally or per table).
@@ -355,6 +371,31 @@ Defaults:
 
 A denied table is hidden everywhere: it is not listed, cannot be described, queried or joined, and
 foreign keys pointing at it are dropped from `describe_database`.
+
+### Different tables for different users
+
+By default every user who passes the `access-database-mcp` gate sees the same tables. To give each
+user their own list, set `table_gate` to the name of an ability. The package then asks the gate for
+every table and the authenticated user, with the table name as argument:
+
+```php
+// config/database-mcp.php
+'table_gate' => 'query-database-table',
+```
+
+```php
+// A service provider. Example with spatie/laravel-permission.
+Gate::define('query-database-table', fn (User $user, string $table): bool => $user->checkPermissionTo("db:{$table}"));
+```
+
+- A user sees, describes, queries and joins only the tables the gate allows. A table the gate
+  refuses answers `Table 'x' is not available.`, like a denied table. Foreign keys to hidden
+  tables are dropped from `describe_database`.
+- The gate can only **narrow** the lists. `denied_tables` and `allowed_tables` apply to everyone
+  first, so a gate that returns `true` cannot expose `sessions` or `oauth_*`.
+- A user that is not authenticated sees no table.
+- The gate checks a view by its own name, not the tables the view reads.
+- `table_gate` is `null` by default: nothing is checked and every user gets the same tables.
 
 ### Masking columns
 
@@ -601,6 +642,7 @@ Define the channel in `config/logging.php`, e.g. a `daily` channel writing to
 | `query_timeout` | `env('DATABASE_MCP_QUERY_TIMEOUT', 10)` | Max seconds a query may run (MySQL, MariaDB, PostgreSQL); null disables |
 | `aggregate_functions` | `SUM, COUNT, MIN, MAX, AVG` | Aggregate functions the query tool may build |
 | `allowed_tables` | `null` | When a list, only matching tables are exposed (wildcards allowed) |
+| `table_gate` | `env('DATABASE_MCP_TABLE_GATE')` (`null`) | Ability checked for every table and user; can only narrow the lists (see above) |
 | `include_views` | `env('DATABASE_MCP_INCLUDE_VIEWS', false)` | Expose database views alongside tables |
 | `denied_tables` | auth/infra tables | Tables never exposed (wildcards allowed) |
 | `denied_columns` | secrets | Columns stripped from every result (`column` or `table.column`, wildcards allowed) |

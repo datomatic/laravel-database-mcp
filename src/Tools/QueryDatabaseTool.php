@@ -78,6 +78,8 @@ class QueryDatabaseTool extends Tool
 
     public function handle(Request $request): Response
     {
+        $this->rememberGateUser($request);
+
         return AuditLog::record('database-mcp', $this->name, $request, fn (): Response => $this->query($request));
     }
 

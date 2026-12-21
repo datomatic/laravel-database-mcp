@@ -2,6 +2,14 @@
 
 All notable changes to this package are documented in this file.
 
+## Unreleased
+
+### Added
+
+- Optional per-user table gate: set `table_gate` to an ability name and each user sees, queries
+  and joins only the tables the gate allows. The gate can only narrow `allowed_tables` and
+  `denied_tables`. It is `null` by default, so nothing changes until you set it.
+
 ## 1.4.0 - 2026-12-16
 
 ### Added

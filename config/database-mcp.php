@@ -132,6 +132,29 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Table Gate (per user)
+    |--------------------------------------------------------------------------
+    |
+    | Optional. The ability checked for every table and the authenticated
+    | user, with the table name as argument:
+    |
+    |     Gate::define('query-database-table', fn (User $user, string $table): bool => ...);
+    |
+    | A user sees and queries only the tables this gate allows, in
+    | "describe_database", in "query_database" and in joins, so different
+    | users can have different tables. The gate can only narrow the lists
+    | above, never widen them. A user that is not authenticated sees no
+    | table. Leave null to check no per-table ability (every user gets the
+    | same tables).
+    |
+    | The gate checks a view by its own name, not the tables it reads.
+    |
+    */
+
+    'table_gate' => env('DATABASE_MCP_TABLE_GATE'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Views
     |--------------------------------------------------------------------------
     |
