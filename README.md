@@ -533,6 +533,14 @@ The resolver is registered in code rather than in the config file because closur
 cached by `config:cache`. It receives the MCP request and returns the tenant key (an int or a
 non-empty string), or `null` when there is none.
 
+The tenant never comes from the assistant. The `query_database` tool has no tenant parameter, so
+the model cannot choose or change it. The resolver is the only place where the tenant is set, and
+it runs on the server. Keep it that way:
+
+- Resolve the tenant from the authenticated user or token (`$request->user()`).
+- Do not read it from the tool arguments (`$request->get(...)`). The request also holds the
+  arguments that the model sends, so a resolver that reads them lets the model pick the tenant.
+
 Tables shared by every tenant (lookup data such as `countries`) go in `shared_tables`:
 
 ```php
@@ -556,6 +564,13 @@ Child tables that reach the tenant only through a parent (`order_items` → `ord
 hidden, because nothing in the row ties them to a tenant. Add the tenant column to them, or expose
 them through a view that includes it (with [`include_views`](#views)). There is no cross-tenant
 mode: give admins who need it a separate server or connection.
+
+The tenant scope limits what this server can read. It does not stop a prompt injection (for
+example, text that an attacker wrote in a log line or a database row) from steering the assistant
+toward other data that the same tenant may read. Give the assistant only the servers and the
+credentials that it needs. The scope also does not apply to other MCP servers: for example,
+`laravel-log-mcp` has no tenant filter, so do not expose it to an assistant that is limited to one
+tenant.
 
 On PostgreSQL you can add [row-level security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
 on the read-only connection as a second layer that holds even if the application filter were
